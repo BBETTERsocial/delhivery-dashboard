@@ -1,10 +1,5 @@
-import { PageStub } from "@/components/PageStub";
+import { OrdersPanel } from "@/components/OrdersPanel";
 
 export default function DashboardPage() {
-  return (
-    <PageStub
-      title="Dashboard"
-      description="Shipment overview and live ops metrics will appear here."
-    />
-  );
+  return <OrdersPanel />;
 }

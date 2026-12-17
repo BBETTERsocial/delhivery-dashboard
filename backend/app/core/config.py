@@ -14,6 +14,11 @@ class Settings(BaseSettings):
     redis_url: str = "redis://localhost:6379/0"
     cors_origins: str = "http://localhost:3000"
 
+    delhivery_api_token: str = ""
+    delhivery_api_base_url: str = "https://track.delhivery.com"
+    delhivery_track_awbs: str = ""
+    delhivery_timeout_seconds: float = 30.0
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
