@@ -18,6 +18,13 @@ class ShipmentOut(BaseModel):
     updated_at: datetime
 
 
+class ShipmentListOut(BaseModel):
+    items: list[ShipmentOut]
+    total: int
+    limit: int
+    offset: int
+
+
 class SyncTriggerOut(BaseModel):
     synced: int
     inserted_events: int
