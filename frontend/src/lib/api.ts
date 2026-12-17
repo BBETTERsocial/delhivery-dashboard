@@ -51,6 +51,13 @@ export type Shipment = {
   updated_at: string;
 };
 
+export type ShipmentListResponse = {
+  items: Shipment[];
+  total: number;
+  limit: number;
+  offset: number;
+};
+
 export type ScanEvent = {
   id: number;
   awb: string;
@@ -81,12 +88,18 @@ export function fetchHealth(): Promise<HealthResponse> {
 export function fetchShipments(params?: {
   search?: string;
   status?: string;
-}): Promise<Shipment[]> {
+  limit?: number;
+  offset?: number;
+}): Promise<ShipmentListResponse> {
   const query = new URLSearchParams();
   if (params?.search) query.set("search", params.search);
   if (params?.status) query.set("status", params.status);
+  if (params?.limit != null) query.set("limit", String(params.limit));
+  if (params?.offset != null) query.set("offset", String(params.offset));
   const qs = query.toString();
-  return apiFetch<Shipment[]>(`/api/v1/shipments${qs ? `?${qs}` : ""}`);
+  return apiFetch<ShipmentListResponse>(
+    `/api/v1/shipments${qs ? `?${qs}` : ""}`,
+  );
 }
 
 export function fetchShipmentHistory(awb: string): Promise<ShipmentHistory> {
